@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For baby 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffd6e8;
+      font-family: Arial;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-size: 36px;
+    }
+
+    p {
+      color: #cc3366;
+      font-size: 22px;
+    }
+
+    button {
+      background-color: #ff99cc;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 15px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background-color: #ff66a3;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    #content {
+      display: none;
+      margin-top: 150px;
+    }
+
+    /* ☁️ Clouds */
+    .cloud {
+      position: absolute;
+      width: 120px;
+      height: 60px;
+      background: white;
+      border-radius: 50px;
+      opacity: 0.85;
+      animation: moveClouds linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .cloud::before {
+      width: 70px;
+      height: 70px;
+      top: -30px;
+      left: 10px;
+    }
+
+    .cloud::after {
+      width: 90px;
+      height: 90px;
+      top: -40px;
+      right: 10px;
+    }
+
+    @keyframes moveClouds {
+      0% { transform: translateX(-200px); }
+      100% { transform: translateX(120vw); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔒 Password Screen -->
+  <div id="lockScreen" style="margin-top:200px;">
+    <h1>💖 Enter Secret 💖</h1>
+    <input id="passInput" type="password" placeholder="Enter password...">
+    <br>
+    <button onclick="checkPassword()">Unlock 💕</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <!-- 💖 Start Screen -->
+  <div id="startScreen" style="margin-top:200px; display:none;">
+    <h1>💖</h1>
+    <button onclick="start()">Play Music 💕</button>
+  </div>
+
+  <!-- 💬 Content -->
+  <div id="content">
+    <h1 id="line1"></h1>
+    <p id="line2"></p>
+    <p id="line3"></p>
+  </div>
+
+  <!-- 🎵 Music -->
+  <audio id="music">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function checkPassword() {
+      const correctPassword = "babybaby"; // 🔐 change if you want
+      const userInput = document.getElementById("passInput").value;
+
+      if (userInput === correctPassword) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("startScreen").style.display = "block";
+      } else {
+        document.getElementById("error").innerHTML = "Wrong password 😢";
+      }
+    }
+
+    // Enter key support
+    document.getElementById("passInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        checkPassword();
+      }
+    });
+
+    function start() {
+      const music = document.getElementById("music");
+
+      music.currentTime = 0;
+      music.play();
+
+      // Loop only first 24 seconds
+      music.ontimeupdate = function () {
+        if (music.currentTime >= 24) {
+          music.currentTime = 0;
+          music.play();
+        }
+      };
+
+      document.getElementById("startScreen").style.display = "none";
+      document.getElementById("content").style.display = "block";
+
+      showText();
+    }
+
+    function showText() {
+      setTimeout(() => {
+        document.getElementById("line1").innerHTML = "Hi naina 💖";
+      }, 1000);
+
+      setTimeout(() => {
+        document.getElementById("line2").innerHTML = "Kaisi ho naina? 😊";
+      }, 3000);
+
+      setTimeout(() => {
+        document.getElementById("line3").innerHTML = "Sab thik? 😌";
+      }, 5000);
+    }
+
+    /* ☁️ Clouds */
+    function createCloud() {
+      const cloud = document.createElement("div");
+      cloud.className = "cloud";
+
+      cloud.style.top = Math.random() * 40 + "vh";
+      cloud.style.left = "-150px";
+
+      const scale = 0.7 + Math.random();
+      cloud.style.transform = "scale(" + scale + ")";
+
+      const duration = 30 + Math.random() * 20;
+      cloud.style.animationDuration = duration + "s";
+
+      document.body.appendChild(cloud);
+
+      setTimeout(() => {
+        cloud.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(createCloud, 2000);
+  </script>
+
+</body>
+</html>
